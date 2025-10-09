@@ -4,7 +4,11 @@ use blake2::{Blake2b512, Digest};
 use bs58;
 use sails_rs::prelude::*;
 
-/// Enum for address versions — you can expand this as needed
+/// SS58 address formats for Substrate based blockchains
+///
+/// For a comprehensive list, check:
+/// - https://github.com/paritytech/ss58-registry
+/// - https://ss58-registry-viewer.vercel.app
 #[derive(Copy, Clone, Encode, Decode, TypeInfo)]
 pub enum Ss58AddressFormat {
     /// 0
@@ -66,6 +70,7 @@ fn ss58hash(data: &[u8]) -> Vec<u8> {
 
 const BS58_MIN_LEN: usize = 35; // Prefix (1) + ID (32) + Checksum (2)
 
+/// Decode an SS58-encoded address string back to a 32-byte public key
 pub fn decode(address: &str) -> [u8; 32] {
     let decoded = bs58::decode(address).into_vec().expect("get valid base58");
     let len = decoded.len();

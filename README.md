@@ -16,7 +16,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-ss58 = "0.0.2"
+ss58 = "0.0.3"
 ```
 
 ## Usage
